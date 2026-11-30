@@ -72,3 +72,25 @@
 15:55:59 [done] ok {"sources_checked": 45, "sources_failed": 0, "items_seen": 856, "items_new": 466, "duplicates_prevented": 322} ['email:sent', 'telegram:sent', 'alerts:0']
 17:28:24 [skip] today's brief was already delivered by an earlier scheduled run
 20:13:38 [skip] today's brief was already delivered by an earlier scheduled run
+22:52:10 [discover] 'rebrand OR rebranding "new logo"': 9 items
+22:52:10 [discover] '"brand identity" unveils': 9 items
+22:52:10 [discover] '"brand value" Brand Finance OR Kantar OR Interbrand': 8 items
+22:52:11 [discover] 'branding agency acquires OR acquisition': 22 items
+22:52:11 [discover] 'rebrand Saudi OR KSA "new identity"': 1 items
+22:52:11 [discover] 'rebrand UAE OR Dubai OR "Abu Dhabi" "new identity"': 0 items
+22:52:11 [discover] 'rebrand Oman OR Muscat': 1 items
+22:52:11 [discover] 'rebrand Egypt OR Cairo "new identity" OR "new logo"': 0 items
+22:52:12 [discover] 'هوية بصرية جديدة': 32 items
+22:52:12 [discover] 'شعار جديد علامة تجارية السعودية': 24 items
+22:52:12 [discover] 'هوية جديدة مصر شركة': 23 items
+22:52:13 [discover] 'Adobe OR Figma OR Canva new feature designers': 1 items
+22:52:13 [process] 41 new records, 91 duplicates prevented/linked, 0 non-article pages skipped
+22:52:13 [enrich] 0 Google News links resolved to original articles, 0 publisher summaries added
+22:52:13 [score] 0 high, 0 follow, 40 rejected
+22:52:16 [report] Brand_Intelligence_Daily_2026-12-01.html | pdf=yes | png=yes
+22:52:17 [email] nothing meaningful; status email disabled
+22:52:18 [telegram] sent
+22:52:21 [sheets] Sources: 102 rows -> ok
+22:52:25 [sheets] News: 41 rows -> ok
+22:52:28 [sheets] Runs: 1 rows -> ok
+22:52:29 [done] ok {"sources_checked": 0, "sources_failed": 0, "items_seen": 130, "items_new": 39, "duplicates_prevented": 91} ['email:skipped-empty', 'telegram:sent', 'alerts:0']
