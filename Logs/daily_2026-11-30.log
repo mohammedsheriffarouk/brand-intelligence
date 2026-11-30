@@ -1,0 +1,72 @@
+15:36:55 [collect] A01 Creative Boom via rss: ok (20 items)
+15:36:55 [collect] A02 Design Week via google_news: ok (0 items)
+15:36:56 [collect] A03 Transform Magazine via google_news: ok (4 items)
+15:36:58 [collect] A04 Brand New via rss: ok (40 items)
+15:36:58 [collect] A05 The Brand Identity via google_news: ok (12 items)
+15:36:59 [collect] A06 BP&O via rss: ok (12 items)
+15:36:59 [collect] A07 It's Nice That via rss: ok (20 items)
+15:36:59 [collect] A08 Creative Review via google_news: ok (1 items)
+15:36:59 [collect] A09 World Brand Design Society via google_news: ok (10 items)
+15:36:59 [collect] A10 Brandemia via google_news: ok (0 items)
+15:37:00 [collect] A11 Dezeen (Design) via rss: ok (40 items)
+15:37:00 [collect] A12 Fast Company Co.Design via rss: ok (20 items)
+15:37:01 [collect] A13 Brandingmag via rss: ok (20 items)
+15:37:02 [collect] C03 Brand Finance via rss: ok (8 items)
+15:37:02 [collect] C11 Harvard Business Review via google_news: ok (17 items)
+15:37:02 [collect] D02 The Dieline via rss: ok (10 items)
+15:37:04 [collect] D03 Packaging of the World via rss: ok (10 items)
+15:37:04 [collect] E01 Adobe News via google_news: ok (0 items)
+15:37:04 [collect] E04 Adobe Firefly Blog via google_news: ok (0 items)
+15:37:04 [collect] E05 Figma Release Notes via rss: ok (40 items)
+15:37:04 [collect] E06 Canva Newsroom via google_news: ok (0 items)
+15:37:05 [collect] E09 OpenAI News via google_news: ok (0 items)
+15:37:05 [collect] G01 Campaign Middle East via rss: ok (10 items)
+15:37:06 [collect] G02 Communicate via rss: ok (10 items)
+15:37:06 [collect] G03 ArabAd via google_news: ok (0 items)
+15:37:06 [collect] G04 The Drum via google_news: ok (14 items)
+15:37:06 [collect] G05 Marketing Week via google_news: ok (3 items)
+15:37:06 [collect] G06 Enterprise via google_news: ok (0 items)
+15:37:07 [collect] G07 Zawya via google_news: ok (40 items)
+15:37:07 [collect] G09 Saudi Press Agency via google_news: ok (40 items)
+15:37:07 [collect] G10 Arab News (Business) via google_news: ok (0 items)
+15:37:07 [collect] G11 Argaam via google_news: ok (40 items)
+15:37:08 [collect] G12 The National (Business) via google_news: ok (9 items)
+15:37:08 [collect] G13 Gulf News (Business) via rss: ok (40 items)
+15:37:08 [collect] G14 Khaleej Times (Business) via google_news: ok (32 items)
+15:37:08 [collect] G15 Times of Oman via rss: ok (30 items)
+15:37:09 [collect] G16 Muscat Daily via google_news: ok (40 items)
+15:37:09 [collect] G17 Oman News Agency via google_news: ok (40 items)
+15:37:09 [collect] G18 Ahram Online (Business) via google_news: ok (39 items)
+15:37:10 [collect] G19 Daily News Egypt via rss: ok (10 items)
+15:37:11 [collect] G20 Wamda via rss: ok (20 items)
+15:37:11 [collect] G21 Campaign (UK/Global) via google_news: ok (12 items)
+15:37:11 [collect] G22 Adweek via rss: ok (10 items)
+15:37:11 [collect] G23 Al Eqtisadiah (Arabic) via google_news: ok (1 items)
+15:37:11 [collect] G24 Al-Mal News (Arabic) via google_news: ok (0 items)
+15:37:12 [discover] 'rebrand OR rebranding "new logo"': 9 items
+15:37:12 [discover] '"brand identity" unveils': 5 items
+15:37:12 [discover] '"brand value" Brand Finance OR Kantar OR Interbrand': 11 items
+15:37:12 [discover] 'branding agency acquires OR acquisition': 28 items
+15:37:13 [discover] 'rebrand Saudi OR KSA "new identity"': 1 items
+15:37:13 [discover] 'rebrand UAE OR Dubai OR "Abu Dhabi" "new identity"': 0 items
+15:37:13 [discover] 'rebrand Oman OR Muscat': 1 items
+15:37:13 [discover] 'rebrand Egypt OR Cairo "new identity" OR "new logo"': 0 items
+15:37:13 [discover] 'هوية بصرية جديدة': 30 items
+15:37:14 [discover] 'شعار جديد علامة تجارية السعودية': 22 items
+15:37:14 [discover] 'هوية جديدة مصر شركة': 25 items
+15:37:14 [discover] 'Adobe OR Figma OR Canva new feature designers': 0 items
+15:37:14 [process] 488 new records, 322 duplicates prevented/linked, 68 non-article pages skipped
+15:37:46 [enrich] 25 Google News links resolved to original articles, 4 publisher summaries added | first decode error: Failed to fetch data attributes from Google News.
+15:41:07 [arabic] Gemini busy, waiting 60s and retrying this batch once
+15:47:01 [arabic] Gemini busy, waiting 60s and retrying this batch once
+15:55:01 [arabic] 39 stories translated + analysed by Gemini
+15:55:01 [score] 0 high, 1 follow, 446 rejected
+15:55:19 [report] Brand_Intelligence_Daily_2026-11-30.html | pdf=yes | png=yes
+15:55:29 [email] sent via Apps Script
+15:55:32 [telegram] sent
+15:55:35 [sheets] Sources: 102 rows -> ok
+15:55:41 [sheets] News: 200 rows -> ok
+15:55:49 [sheets] News: 200 rows -> ok
+15:55:55 [sheets] News: 88 rows -> ok
+15:55:59 [sheets] Runs: 1 rows -> ok
+15:55:59 [done] ok {"sources_checked": 45, "sources_failed": 0, "items_seen": 856, "items_new": 466, "duplicates_prevented": 322} ['email:sent', 'telegram:sent', 'alerts:0']
