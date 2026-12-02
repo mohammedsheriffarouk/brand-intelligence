@@ -1,0 +1,102 @@
+00:29:28 [validate] A01 Creative Boom: working (tested) | rss | rss ok: 20 entries
+00:29:28 [validate] A02 Design Week: unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:29:31 [validate] A03 Transform Magazine: not found | search_discovery | no working RSS; will use Google News site: search
+00:29:32 [validate] A04 Brand New: working (tested) | rss | rss ok: 87 entries
+00:29:40 [validate] A05 The Brand Identity: not found | search_discovery | no working RSS; will use Google News site: search
+00:29:40 [validate] A06 BP&O: working (tested) | rss | rss ok: 12 entries
+00:29:41 [validate] A07 It's Nice That: working (tested) | rss | rss ok: 20 entries
+00:29:41 [validate] A08 Creative Review: unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:29:46 [validate] A09 World Brand Design Society: not found | search_discovery | no working RSS; will use Google News site: search
+00:29:48 [validate] A10 Brandemia: unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:29:49 [validate] A11 Dezeen (Design): working (tested) | rss | rss ok: 50 entries
+00:29:50 [validate] A12 Fast Company Co.Design: working (tested) | rss | homepage: HTTP 403; rss ok: 20 entries
+00:29:51 [validate] A13 Brandingmag: working (tested) | rss | rss ok: 20 entries
+00:29:51 [validate] A14 Branding Strategy Insider: working (tested) | rss | rss ok: 5 entries
+00:29:56 [validate] B01 Interbrand: not found | search_discovery | no working RSS; will use Google News site: search
+00:30:05 [validate] B02 Landor: not found | search_discovery | no working RSS; will use Google News site: search
+00:30:07 [validate] B03 Wolff Olins: not found | search_discovery | no working RSS; will use Google News site: search
+00:30:10 [validate] B04 COLLINS: not found | search_discovery | no working RSS; will use Google News site: search
+00:30:20 [validate] B05 Pentagram: not found | search_discovery | no working RSS; will use Google News site: search
+00:30:21 [validate] B06 Lippincott: not found | search_discovery | no working RSS; will use Google News site: search
+00:30:22 [validate] B07 Siegel+Gale: working (tested) | rss | rss ok: 10 entries
+00:30:24 [validate] B08 FutureBrand: not found | search_discovery | no working RSS; will use Google News site: search
+00:30:28 [validate] B09 Koto: not found | search_discovery | no working RSS; will use Google News site: search
+00:30:28 [validate] B10 JKR: not found | search_discovery | no working RSS; will use Google News site: search
+00:30:32 [validate] B11 DesignStudio: not found | search_discovery | no working RSS; will use Google News site: search
+00:30:36 [validate] B12 Ragged Edge: not found | search_discovery | no working RSS; will use Google News site: search
+00:30:38 [validate] B13 Mucho: not found | search_discovery | no working RSS; will use Google News site: search
+00:30:53 [validate] B14 How&How: not found | search_discovery | no working RSS; will use Google News site: search
+00:30:55 [validate] B15 Studio Dumbar: not found | search_discovery | no working RSS; will use Google News site: search
+00:31:03 [validate] C01 Interbrand Best Global Brands: not found | search_discovery | no working RSS; will use Google News site: search
+00:31:06 [validate] C02 Kantar BrandZ: not found | search_discovery | no working RSS; will use Google News site: search
+00:31:07 [validate] C03 Brand Finance: working (tested) | rss | rss ok: 8 entries
+00:31:19 [validate] C04 WARC: not found | search_discovery | no working RSS; will use Google News site: search
+00:31:24 [validate] C05 IPA: not found | search_discovery | no working RSS; will use Google News site: search
+00:31:26 [validate] C06 Effie: working (tested) | rss | rss ok: 1 entries
+00:31:50 [validate] C07 McKinsey Insights: working (tested) | rss | homepage: ReadTimeout: HTTPSConnectionPool(host='www.mckinsey.com', port=443): Read timed out. (read timeout=20); rss ok: 50 entries
+00:32:00 [validate] C08 BCG Insights: unverified (site unreachable) | search_discovery | homepage: HTTP 404; no working RSS; will use Google News site: search
+00:32:01 [validate] C09 Bain Insights: not found | search_discovery | no working RSS; will use Google News site: search
+00:32:24 [validate] C10 Deloitte Insights: not found | search_discovery | no working RSS; will use Google News site: search
+00:32:27 [validate] C11 Harvard Business Review: not found | search_discovery | no working RSS; will use Google News site: search
+00:32:28 [validate] C12 Think with Google: working (tested) | rss | rss ok: 30 entries
+00:32:28 [validate] D01 Communication Arts: working (tested) | rss | rss ok: 1 entries
+00:32:28 [validate] D02 The Dieline: working (tested) | rss | rss ok: 10 entries
+00:32:34 [validate] D03 Packaging of the World: working (tested) | rss | homepage: HTTP 307; rss ok: 10 entries
+00:32:35 [validate] D04 Fonts In Use: working (tested) | rss | rss ok: 20 entries
+00:32:35 [validate] D05 Typewolf: working (tested) | rss | rss ok: 10 entries
+00:32:36 [validate] D06 LogoLounge: working (tested) | rss | rss ok: 12 entries
+00:34:06 [validate] D07 Awwwards: unverified (site unreachable) | search_discovery | homepage: ConnectionError: HTTPSConnectionPool(host='www.awwwards.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError("HTTPSConnection(host='www.awwwards.com', port=443): Failed to e; no working RSS; will use Google News site: search
+00:34:08 [validate] D08 Mindsparkle Mag: working (tested) | rss | rss ok: 15 entries
+00:34:08 [validate] D09 AIGA Eye on Design: unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:34:09 [validate] D10 The FWA: working (tested) | rss | rss ok: 42 entries
+00:34:10 [validate] E01 Adobe News: not found | search_discovery | no working RSS; will use Google News site: search
+00:34:11 [validate] E02 Adobe Illustrator Release Notes: unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:34:12 [validate] E03 Adobe Photoshop What's New: unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:34:13 [validate] E04 Adobe Firefly Blog: unverified (site unreachable) | search_discovery | homepage: HTTP 404; no working RSS; will use Google News site: search
+00:34:14 [validate] E05 Figma Release Notes: working (tested) | rss | rss ok: 480 entries
+00:34:15 [validate] E06 Canva Newsroom: unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:34:17 [validate] E07 Framer Updates: not found | search_discovery | no working RSS; will use Google News site: search
+00:34:20 [validate] E08 Midjourney Updates: not found | search_discovery | no working RSS; will use Google News site: search
+00:34:20 [validate] E09 OpenAI News: working (tested) | rss | rss ok: 1434 entries
+00:34:21 [validate] E10 Google Labs: not found | search_discovery | no working RSS; will use Google News site: search
+00:34:24 [validate] E11 Runway Blog: not found | search_discovery | no working RSS; will use Google News site: search
+00:34:41 [validate] E12 Monotype Resources: not found | search_discovery | no working RSS; will use Google News site: search
+00:34:43 [validate] E13 Anthropic News: not found | search_discovery | no working RSS; will use Google News site: search
+00:34:45 [validate] F01 Kantar Insights: not found | search_discovery | no working RSS; will use Google News site: search
+00:34:51 [validate] F02 Ipsos: not found | search_discovery | no working RSS; will use Google News site: search
+00:34:56 [validate] F03 NielsenIQ Insights: not found | search_discovery | no working RSS; will use Google News site: search
+00:34:58 [validate] F04 GWI Reports: not found | search_discovery | no working RSS; will use Google News site: search
+00:34:59 [validate] F05 Edelman Insights: unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:35:00 [validate] G01 Campaign Middle East: working (tested) | rss | homepage: HTTP 403; rss ok: 10 entries
+00:35:00 [validate] G02 Communicate: working (tested) | rss | rss ok: 10 entries
+00:35:05 [validate] G03 ArabAd: not found | search_discovery | no working RSS; will use Google News site: search
+00:35:05 [validate] G04 The Drum: unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:35:06 [validate] G05 Marketing Week: unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:35:10 [validate] G06 Enterprise: not found | search_discovery | no working RSS; will use Google News site: search
+00:35:12 [validate] G07 Zawya: not found | search_discovery | no working RSS; will use Google News site: search
+00:35:16 [validate] G08 MEED: not found | search_discovery | no working RSS; will use Google News site: search
+00:35:27 [validate] G09 Saudi Press Agency: not found | search_discovery | no working RSS; will use Google News site: search
+00:35:27 [validate] G10 Arab News (Business): unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:36:03 [validate] G11 Argaam: unverified (site unreachable) | search_discovery | homepage: HTTP 202; no working RSS; will use Google News site: search
+00:36:11 [validate] G12 The National (Business): not found | search_discovery | no working RSS; will use Google News site: search
+00:36:11 [validate] G13 Gulf News (Business): working (tested) | rss | rss ok: 1 entries
+00:36:11 [validate] G14 Khaleej Times (Business): unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:36:12 [validate] G15 Times of Oman: working (tested) | rss | rss ok: 30 entries
+00:36:12 [validate] G16 Muscat Daily: unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:36:22 [validate] G17 Oman News Agency: unverified (site unreachable) | search_discovery | homepage: SSLError: HTTPSConnectionPool(host='omannews.gov.om', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify f; no working RSS; will use Google News site: search
+00:36:23 [validate] G18 Ahram Online (Business): unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:36:25 [validate] G19 Daily News Egypt: working (tested) | rss | rss ok: 10 entries
+00:36:27 [validate] G20 Wamda: working (tested) | rss | rss ok: 20 entries
+00:36:29 [validate] G21 Campaign (UK/Global): unverified (site unreachable) | search_discovery | homepage: HTTP 403; no working RSS; will use Google News site: search
+00:36:29 [validate] G22 Adweek: working (tested) | rss | rss ok: 10 entries
+00:36:34 [validate] G23 Al Eqtisadiah (Arabic): not found | search_discovery | no working RSS; will use Google News site: search
+00:36:38 [validate] G24 Al-Mal News (Arabic): not found | search_discovery | no working RSS; will use Google News site: search
+00:36:43 [validate] H01 D&AD: not found | search_discovery | no working RSS; will use Google News site: search
+00:36:47 [validate] H02 Red Dot: not found | search_discovery | no working RSS; will use Google News site: search
+00:36:55 [validate] H03 Pentawards: not found | search_discovery | no working RSS; will use Google News site: search
+00:36:58 [validate] H04 The One Club: not found | search_discovery | no working RSS; will use Google News site: search
+00:37:00 [validate] H05 Transform Awards: not found | search_discovery | no working RSS; will use Google News site: search
+00:37:02 [validate] H06 Brand Impact Awards: not found | search_discovery | no working RSS; will use Google News site: search
+00:37:05 [validate] H07 ADC: not found | search_discovery | no working RSS; will use Google News site: search
+00:37:23 [validate] H08 Dubai Lynx: not found | search_discovery | no working RSS; will use Google News site: search
+00:37:41 [validate] H09 Cannes Lions: not found | search_discovery | no working RSS; will use Google News site: search

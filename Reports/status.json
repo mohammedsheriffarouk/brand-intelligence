@@ -2,16 +2,16 @@
  "status": {
   "Total registered sources": 102,
   "Active sources": 102,
-  "Working RSS feeds": 29,
-  "Sources using other methods": 73,
+  "Working RSS feeds": 30,
+  "Sources using other methods": 72,
   "Pending validation": 0,
   "Total collected articles": 6782,
-  "New articles today": 479,
+  "New articles today": 0,
   "High priority articles (all time)": 1,
   "Duplicate articles prevented": 5572,
   "Failed sources (current)": 0,
   "Last successful execution (UTC)": "2026-12-01T22:52:13+00:00",
-  "Next scheduled execution (UTC, approx.)": "2026-12-02 04:17"
+  "Next scheduled execution (UTC, approx.)": "2026-12-03 04:17"
  },
  "failed_sources": []
 }
