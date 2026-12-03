@@ -130,3 +130,4 @@
 04:24:38 [sheets] Runs: 1 rows -> ok
 04:24:39 [done] ok {"sources_checked": 102, "sources_failed": 0, "items_seen": 1347, "items_new": 617, "duplicates_prevented": 526} ['email:failed: <!DOCTYPE html><html><head><script nonce="6x3jwPmpy6MNBuk74FB2tg">window[\'ppConfig\'] = {productName: \'26981ed0d57bbad37e728ff58134270c\', deleteIsEnforced:  false , sealIsEnforced:  false , heartbeatRa', 'telegram:sent', 'alerts:0']
 05:39:07 [skip] today's brief was already delivered by an earlier scheduled run
+09:00:15 [skip] today's brief was already delivered by an earlier scheduled run
