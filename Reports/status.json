@@ -5,13 +5,13 @@
   "Working RSS feeds": 30,
   "Sources using other methods": 72,
   "Pending validation": 0,
-  "Total collected articles": 7880,
-  "New articles today": 417,
+  "Total collected articles": 8343,
+  "New articles today": 440,
   "High priority articles (all time)": 1,
-  "Duplicate articles prevented": 6553,
+  "Duplicate articles prevented": 6953,
   "Failed sources (current)": 0,
-  "Last successful execution (UTC)": "2026-12-04T05:24:13+00:00",
-  "Next scheduled execution (UTC, approx.)": "2026-12-05 04:17"
+  "Last successful execution (UTC)": "2026-12-05T13:32:27+00:00",
+  "Next scheduled execution (UTC, approx.)": "2026-12-06 04:17"
  },
  "failed_sources": []
 }
