@@ -1,0 +1,70 @@
+00:06:52 [collect] A01 Creative Boom via rss: ok (20 items)
+00:06:52 [collect] A02 Design Week via google_news: ok (0 items)
+00:06:52 [collect] A03 Transform Magazine via google_news: ok (14 items)
+00:06:54 [collect] A04 Brand New via rss: ok (40 items)
+00:06:54 [collect] A05 The Brand Identity via google_news: ok (6 items)
+00:06:54 [collect] A06 BP&O via rss: ok (12 items)
+00:06:54 [collect] A07 It's Nice That via rss: ok (20 items)
+00:06:55 [collect] A08 Creative Review via google_news: ok (40 items)
+00:06:55 [collect] A09 World Brand Design Society via google_news: ok (17 items)
+00:06:55 [collect] A10 Brandemia via google_news: ok (0 items)
+00:06:55 [collect] A11 Dezeen (Design) via rss: ok (40 items)
+00:06:56 [collect] A12 Fast Company Co.Design via rss: ok (20 items)
+00:06:56 [collect] A13 Brandingmag via rss: ok (20 items)
+00:06:56 [collect] C03 Brand Finance via rss: ok (8 items)
+00:06:57 [collect] C11 Harvard Business Review via google_news: ok (23 items)
+00:06:57 [collect] D02 The Dieline via rss: ok (10 items)
+00:06:58 [collect] D03 Packaging of the World via rss: ok (10 items)
+00:06:59 [collect] E01 Adobe News via google_news: ok (3 items)
+00:06:59 [collect] E04 Adobe Firefly Blog via google_news: ok (3 items)
+00:06:59 [collect] E05 Figma Release Notes via rss: ok (40 items)
+00:06:59 [collect] E06 Canva Newsroom via google_news: ok (3 items)
+00:07:00 [collect] E09 OpenAI News via rss: ok (40 items)
+00:07:01 [collect] G01 Campaign Middle East via rss: ok (10 items)
+00:07:01 [collect] G02 Communicate via rss: ok (10 items)
+00:07:01 [collect] G03 ArabAd via google_news: ok (0 items)
+00:07:01 [collect] G04 The Drum via google_news: ok (24 items)
+00:07:01 [collect] G05 Marketing Week via google_news: ok (5 items)
+00:07:02 [collect] G06 Enterprise via google_news: ok (0 items)
+00:07:02 [collect] G07 Zawya via google_news: ok (40 items)
+00:07:02 [collect] G09 Saudi Press Agency via google_news: ok (40 items)
+00:07:03 [collect] G10 Arab News (Business) via google_news: ok (0 items)
+00:07:03 [collect] G11 Argaam via google_news: ok (40 items)
+00:07:03 [collect] G12 The National (Business) via google_news: ok (17 items)
+00:07:03 [collect] G13 Gulf News (Business) via rss: ok (2 items)
+00:07:04 [collect] G14 Khaleej Times (Business) via google_news: ok (40 items)
+00:07:04 [collect] G15 Times of Oman via rss: ok (30 items)
+00:07:04 [collect] G16 Muscat Daily via google_news: ok (31 items)
+00:07:04 [collect] G17 Oman News Agency via google_news: ok (40 items)
+00:07:05 [collect] G18 Ahram Online (Business) via google_news: ok (40 items)
+00:07:05 [collect] G19 Daily News Egypt via rss: ok (10 items)
+00:07:06 [collect] G20 Wamda via rss: ok (20 items)
+00:07:06 [collect] G21 Campaign (UK/Global) via google_news: ok (14 items)
+00:07:06 [collect] G22 Adweek via rss: ok (10 items)
+00:07:06 [collect] G23 Al Eqtisadiah (Arabic) via google_news: ok (2 items)
+00:07:07 [collect] G24 Al-Mal News (Arabic) via google_news: ok (0 items)
+00:07:07 [discover] 'rebrand OR rebranding "new logo"': 9 items
+00:07:07 [discover] '"brand identity" unveils': 15 items
+00:07:07 [discover] '"brand value" Brand Finance OR Kantar OR Interbrand': 21 items
+00:07:08 [discover] 'branding agency acquires OR acquisition': 35 items
+00:07:08 [discover] 'rebrand Saudi OR KSA "new identity"': 3 items
+00:07:08 [discover] 'rebrand UAE OR Dubai OR "Abu Dhabi" "new identity"': 3 items
+00:07:08 [discover] 'rebrand Oman OR Muscat': 0 items
+00:07:09 [discover] 'rebrand Egypt OR Cairo "new identity" OR "new logo"': 1 items
+00:07:09 [discover] 'هوية بصرية جديدة': 33 items
+00:07:09 [discover] 'شعار جديد علامة تجارية السعودية': 23 items
+00:07:10 [discover] 'هوية جديدة مصر شركة': 21 items
+00:07:10 [discover] 'Adobe OR Figma OR Canva new feature designers': 8 items
+00:07:10 [process] 444 new records, 487 duplicates prevented/linked, 78 non-article pages skipped
+00:08:15 [enrich] 28 Google News links resolved to original articles, 2 publisher summaries added
+00:14:10 [arabic] 49 stories translated + analysed by Gemini
+00:14:10 [score] 1 high, 7 follow, 394 rejected
+00:14:14 [report] Brand_Intelligence_Daily_2026-12-11.html | pdf=yes | png=yes
+00:14:27 [email] sent via Apps Script
+00:14:29 [telegram] sent
+00:14:32 [sheets] Sources: 102 rows -> ok
+00:14:37 [sheets] News: 200 rows -> ok
+00:14:43 [sheets] News: 200 rows -> ok
+00:14:49 [sheets] News: 44 rows -> ok
+00:14:51 [sheets] Runs: 1 rows -> ok
+00:14:53 [done] ok {"sources_checked": 45, "sources_failed": 0, "items_seen": 986, "items_new": 421, "duplicates_prevented": 487} ['email:sent', 'telegram:sent', 'alerts:0']
