@@ -5,24 +5,13 @@
   "Working RSS feeds": 30,
   "Sources using other methods": 72,
   "Pending validation": 0,
-  "Total collected articles": 13309,
-  "New articles today": 752,
+  "Total collected articles": 13732,
+  "New articles today": 398,
   "High priority articles (all time)": 4,
-  "Duplicate articles prevented": 11623,
-  "Failed sources (current)": 2,
-  "Last successful execution (UTC)": "2026-12-17T11:13:26+00:00",
-  "Next scheduled execution (UTC, approx.)": "2026-12-18 04:17"
+  "Duplicate articles prevented": 12143,
+  "Failed sources (current)": 0,
+  "Last successful execution (UTC)": "2026-12-18T10:44:00+00:00",
+  "Next scheduled execution (UTC, approx.)": "2026-12-19 04:17"
  },
- "failed_sources": [
-  {
-   "id": "B13",
-   "name": "Mucho",
-   "error": "2026-12-17T11:01:21+00:00 google_news: HTTP 429"
-  },
-  {
-   "id": "C01",
-   "name": "Interbrand Best Global Brands",
-   "error": "2026-12-17T11:01:21+00:00 google_news: HTTP 429"
-  }
- ]
+ "failed_sources": []
 }
