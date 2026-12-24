@@ -5,13 +5,19 @@
   "Working RSS feeds": 30,
   "Sources using other methods": 72,
   "Pending validation": 0,
-  "Total collected articles": 15717,
-  "New articles today": 412,
+  "Total collected articles": 16245,
+  "New articles today": 502,
   "High priority articles (all time)": 4,
-  "Duplicate articles prevented": 14440,
-  "Failed sources (current)": 0,
-  "Last successful execution (UTC)": "2026-12-23T11:41:19+00:00",
-  "Next scheduled execution (UTC, approx.)": "2026-12-24 04:17"
+  "Duplicate articles prevented": 15043,
+  "Failed sources (current)": 1,
+  "Last successful execution (UTC)": "2026-12-24T11:41:49+00:00",
+  "Next scheduled execution (UTC, approx.)": "2026-12-25 04:17"
  },
- "failed_sources": []
+ "failed_sources": [
+  {
+   "id": "C06",
+   "name": "Effie",
+   "error": "2026-12-24T11:38:06+00:00 rss: parse error: <unknown>:94:2: mismatched tag"
+  }
+ ]
 }
