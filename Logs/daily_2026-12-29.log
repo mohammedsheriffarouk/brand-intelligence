@@ -69,3 +69,4 @@
 12:53:09 [done] ok {"sources_checked": 45, "sources_failed": 0, "items_seen": 922, "items_new": 357, "duplicates_prevented": 462} ['email:sent', 'telegram:sent', 'alerts:0']
 14:00:22 [skip] today's brief was already delivered by an earlier scheduled run
 15:46:41 [skip] today's brief was already delivered by an earlier scheduled run
+17:31:02 [skip] today's brief was already delivered by an earlier scheduled run
