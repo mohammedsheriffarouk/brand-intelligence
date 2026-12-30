@@ -10,6 +10,7 @@ from pathlib import Path
 from . import net
 from .analyze import MENA
 from .arabic import GEO_AR as GEO, PRIORITY_AR as PR, TYPE_AR as TY
+from .report import copyright_year
 from .config import settings
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -115,7 +116,7 @@ def email_html(rep):
         if items or title == "أهم الأخبار":
             part, i = _sec(title, items, i)
             body += part
-    head_img = asset_url("head_email.jpg")
+    head_img = asset_url("head_email.jpg") + f"?v={copyright_year()}"
     foot_img = asset_url("foot_bg.jpg")
     issue = "BI-" + datetime.now(ZoneInfo(settings()["timezone"])).strftime("%y%m%d")
     return f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -136,7 +137,7 @@ def email_html(rep):
 </table></td></tr>
 <tr><td style="background:#3A0C06 url({foot_img}) center/cover;padding:18px 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="ltr"><tr>
 <td style="font-family:{LATIN};font-size:12px;color:#ffffff"><a href="https://mohamed-sherif.com" style="color:#ffffff;text-decoration:none">mohamed-sherif.com</a></td>
-<td align="right" style="font-family:{LATIN};font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ffffff">&copy; {datetime.now().year} Mohamed Sherif</td></tr></table></td></tr>
+<td align="right" style="font-family:{LATIN};font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ffffff">&copy; {copyright_year()} Mohamed Sherif</td></tr></table></td></tr>
 </table>
 <div style="font-family:{FONT};font-size:11px;color:#6E6E73;padding-top:12px;max-width:640px">بيوصلك كل يوم الساعة {settings().get("send_time", "08:00")} الصبح بتوقيت القاهرة. الملخصات مختصرة أو مترجمة، فارجع للمصدر الأصلي قبل النشر.</div>
 </td></tr></table></body></html>'''

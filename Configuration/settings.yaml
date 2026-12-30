@@ -1,7 +1,8 @@
 # Brand Intelligence — main settings. Secrets are NEVER stored here (use GitHub Secrets / env vars).
 
 timezone: Africa/Cairo
-send_time: "08:00"             # every brief is delivered at exactly this local time (Cairo), whatever time the build finished
+send_time: "08:00"
+copyright_year: 2027   # year shown in © on reports, email and cards             # every brief is delivered at exactly this local time (Cairo), whatever time the build finished
 fresh_window_hours: 48          # an article is "new" only if PUBLISHED within this window (not just discovered)
 max_items_per_feed: 40
 request_timeout: 20

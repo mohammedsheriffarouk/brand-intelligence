@@ -100,7 +100,7 @@ def build(con, kind="daily", day=None):
                ar={"type": arabic.TYPE_AR, "section": arabic.SECTION_AR, "priority": arabic.PRIORITY_AR, "geo": arabic.GEO_AR,
                    "date": {"older article (not breaking)": "خبر قديم (مش عاجل)", "missing publication date": "تاريخ النشر مش متاح",
                             "invalid (future date)": "تاريخ غير صحيح"}},
-               translation_note=tnote, asset_base="../assets/", year=local.year,
+               translation_note=tnote, asset_base="../assets/", year=copyright_year(local),
                issue=("BI-" + local.strftime("%y%m%d")) if kind == "daily" else ("BI-W" if kind == "weekly" else "BI-M") + local.strftime("%y%m%d"),
                send_time=settings().get("send_time", "08:00"),
                share_url=public_url(folder, fname), share_text=f"Brand Intelligence · {title} · {label}\n{public_url(folder, fname)}")
@@ -115,6 +115,14 @@ def build(con, kind="daily", day=None):
         card = brief_card(rows, stats, local, out / f"{fname}_brief.png")
     return {"kind": kind, "html": html_path, "pdf": pdf, "png": card, "rows": rows, "high": high, "mena": mena,
             "tools": tools, "label": label, "fname": fname, "folder": folder, "collected": len(allrows)}
+
+
+def copyright_year(local=None):
+    """Fixed copyright year from settings (copyright_year); falls back to the current year."""
+    try:
+        return int(settings().get("copyright_year"))
+    except (TypeError, ValueError):
+        return (local or datetime.now()).year
 
 
 def public_url(folder, fname):
@@ -192,7 +200,7 @@ def brief_card(rows, stats, local, out, link=None):
     top = [dict(r, label=LABEL.get(r["main_category"], "خبر"), pr=arabic.PRIORITY_AR.get(r["priority"], r["priority"])) for r in rows[:5]]
     tmp = out.with_suffix(".card.html")
     tmp.write_text(env.get_template("brief_card.html.j2").render(top=top, stats=stats, link=link,
-                                                                  date_long=ar_date(local), year=local.year), encoding="utf-8")
+                                                                  date_long=ar_date(local), year=copyright_year(local)), encoding="utf-8")
     res = _render(tmp, out, "png")
     tmp.unlink(missing_ok=True)
     return res
