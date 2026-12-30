@@ -47,18 +47,18 @@ def build(con, kind="daily", day=None):
         start = local.replace(hour=0, minute=0, second=0, microsecond=0)
         since, until = start - timedelta(hours=6), now + timedelta(minutes=1)   # catches the early-morning run
         label, fname = ar_date(local), f"Brand_Intelligence_Daily_{local:%Y-%m-%d}"
-        title, kicker, folder, per = "النشرة اليومية للبراندنج", "Brand Intelligence · يومي", "Daily", 6
+        title, kicker, folder, per = "النشرة اليومية", "Brand Intelligence · Daily Brief", "Daily", 6
     elif kind == "weekly":
         since, until = now - timedelta(days=7), now
         y, w, _ = local.isocalendar()
         label, fname = f"الأسبوع {w} · {y}", f"Brand_Intelligence_Weekly_{y}-{w:02d}"
-        title, kicker, folder, per = "التقرير الأسبوعي للبراندنج", "Brand Intelligence · أسبوعي", "Weekly", 6
+        title, kicker, folder, per = "التقرير الأسبوعي", "Brand Intelligence · Weekly Report", "Weekly", 6
     else:
         first = local.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
         prev = (first - timedelta(days=1)).replace(day=1)
         since, until = prev.astimezone(timezone.utc), first.astimezone(timezone.utc)
         label, fname = f"{AR_MONTHS[prev.month - 1]} {prev.year}", f"Brand_Intelligence_Monthly_{prev:%Y-%m}"
-        title, kicker, folder, per = "التقرير الشهري لصناعة البراندنج", "Brand Intelligence · شهري", "Monthly", 8
+        title, kicker, folder, per = "التقرير الشهري", "Brand Intelligence · Monthly Report", "Monthly", 8
     allrows = load(con, since, until)
     rows = keep(allrows)
     high = [r for r in rows if r["priority"] == "High Priority"]
@@ -66,7 +66,7 @@ def build(con, kind="daily", day=None):
     tools = [r for r in rows if r["main_category"] == "Tools & AI Updates"]
     sections = [{"title": "Top stories", "stories": rows[:5], "images": True}]
     for s in SECTIONS:
-        sections.append({"title": s, "stories": [r for r in rows[5:] if r["main_category"] == s][:per], "images": kind != "daily"})
+        sections.append({"title": s, "stories": [r for r in rows[5:] if r["main_category"] == s][:per], "images": True})
     sections.append({"title": "MENA & GCC developments", "stories": [r for r in mena if r not in rows[:5]][:per], "images": False,
                      "note": "مصر · السعودية · الإمارات · عُمان · الخليج والمنطقة"})
     if kind == "monthly":
@@ -100,7 +100,10 @@ def build(con, kind="daily", day=None):
                ar={"type": arabic.TYPE_AR, "section": arabic.SECTION_AR, "priority": arabic.PRIORITY_AR, "geo": arabic.GEO_AR,
                    "date": {"older article (not breaking)": "خبر قديم (مش عاجل)", "missing publication date": "تاريخ النشر مش متاح",
                             "invalid (future date)": "تاريخ غير صحيح"}},
-               translation_note=tnote)
+               translation_note=tnote, asset_base="../assets/", year=local.year,
+               issue=("BI-" + local.strftime("%y%m%d")) if kind == "daily" else ("BI-W" if kind == "weekly" else "BI-M") + local.strftime("%y%m%d"),
+               send_time=settings().get("send_time", "08:00"),
+               share_url=public_url(folder, fname), share_text=f"Brand Intelligence · {title} · {label}\n{public_url(folder, fname)}")
     out = REPORTS / folder
     out.mkdir(parents=True, exist_ok=True)
     html_path = out / f"{fname}.html"
@@ -112,6 +115,12 @@ def build(con, kind="daily", day=None):
         card = brief_card(rows, stats, local, out / f"{fname}_brief.png")
     return {"kind": kind, "html": html_path, "pdf": pdf, "png": card, "rows": rows, "high": high, "mena": mena,
             "tools": tools, "label": label, "fname": fname, "folder": folder, "collected": len(allrows)}
+
+
+def public_url(folder, fname):
+    import os
+    base = settings()["notifications"].get("report_base_url") or os.getenv("PAGES_URL", "")
+    return f"{base.rstrip('/')}/{folder}/{fname}.html" if base else ""
 
 
 def markdown(c):
@@ -139,7 +148,10 @@ def _render(html_path, out, kind):
     try:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
-            b = p.chromium.launch()
+            try:
+                b = p.chromium.launch()
+            except Exception:
+                b = p.chromium.launch(channel="chrome")   # system Chrome when Playwright's own build isn't installed
             pg = b.new_page(viewport={"width": 1080 if kind == "png" else 900, "height": 1200}, device_scale_factor=1 if kind == "pdf" else 2)
             pg.goto(html_path.resolve().as_uri(), wait_until="networkidle", timeout=60000)
             if kind == "pdf":
@@ -180,7 +192,7 @@ def brief_card(rows, stats, local, out, link=None):
     top = [dict(r, label=LABEL.get(r["main_category"], "خبر"), pr=arabic.PRIORITY_AR.get(r["priority"], r["priority"])) for r in rows[:5]]
     tmp = out.with_suffix(".card.html")
     tmp.write_text(env.get_template("brief_card.html.j2").render(top=top, stats=stats, link=link,
-                                                                  date_long=ar_date(local)), encoding="utf-8")
+                                                                  date_long=ar_date(local), year=local.year), encoding="utf-8")
     res = _render(tmp, out, "png")
     tmp.unlink(missing_ok=True)
     return res

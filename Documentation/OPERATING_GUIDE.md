@@ -74,3 +74,9 @@ Actions → **Validate all sources (manual)** → Run workflow (بيختبر ا�
 | تغيّر لغة النشرة | `language` في `Configuration/settings.yaml` (حالياً `ar`) |
 
 **Gemini:** السيستم بيسأل Google عن موديلات الـ flash المتاحة لمفتاحك ويختار أحدث واحد. لو Google رجّعت "high demand" بيستنى ويعيد المحاولة. والمفتاح بيتبعت في header، عمره ما بيظهر في لينك أو لوج.
+
+## التصميم وميعاد الإرسال
+- **ميعاد ثابت:** النشرة بتوصل كل يوم **الساعة 8:00 الصبح بتوقيت القاهرة**. التشغيل بيبدأ 6:07، ولو خلص بدري بيستنى لحد 8:00 بالظبط. تغيير الميعاد من `send_time` في `Configuration/settings.yaml`.
+- **التصميم:** على Style Guide محمد شريف (نمط Documents): Noto Sans Arabic، أبيض وأسود ورمادي، أحمر واحد للتركيز، Atmospheric band فوق وBurgundy band تحت، من غير ظلال ولا زوايا مدورة.
+- **الأصول:** `Reports/assets/` (اللوجوهات الأصلية من mohamed-sherif.com والـ header والـ footer).
+- **المشاركة:** كل إيميل فيه الـ PDF مرفق، وزرار "افتح التقرير الكامل" بلينك عام، وزراير WhatsApp وLinkedIn.

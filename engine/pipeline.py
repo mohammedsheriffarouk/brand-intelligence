@@ -48,6 +48,24 @@ def backup():
         old.unlink()
 
 
+def wait_until_send_time(log=print, max_wait_hours=3):
+    """Builds finish at varying times (GitHub cron drifts), so delivery waits for one fixed local time."""
+    import os, time
+    from zoneinfo import ZoneInfo
+    if os.getenv("BI_NO_WAIT"):   # tests / manual resends
+        return
+    tz = ZoneInfo(settings()["timezone"])
+    hh, mm = (int(x) for x in str(settings().get("send_time", "08:00")).split(":"))
+    now = datetime.now(tz)
+    target = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    wait = (target - now).total_seconds()
+    if 0 < wait <= max_wait_hours * 3600:
+        log(f"[send] report ready; waiting {int(wait // 60)} min to deliver at {hh:02d}:{mm:02d} {settings()['timezone']}")
+        time.sleep(wait)
+    elif wait <= 0:
+        log(f"[send] past {hh:02d}:{mm:02d}; delivering now")
+
+
 def already_delivered_today():
     from zoneinfo import ZoneInfo
     day = datetime.now(ZoneInfo(settings()["timezone"])).strftime("%Y-%m-%d")
@@ -92,6 +110,7 @@ def run_daily(notify_on=True, force=False):
         log(f"[report] {rep['html'].name} | pdf={'yes' if rep['pdf'] else 'no'} | png={'yes' if rep['png'] else 'no'}")
         db.export(con)
         if notify_on:
+            wait_until_send_time(log)
             notes.append("email:" + notify.send_email(rep, log))
             notes.append("telegram:" + notify.send_telegram(rep, log))
             notes.append(f"alerts:{notify.critical_alerts(recs, log)}")
@@ -171,6 +190,7 @@ def run_periodic(kind, notify_on=True):
     rep = report.build(con, kind)
     log(f"[report] {rep['html'].name} ({len(rep['rows'])} stories) pdf={'yes' if rep['pdf'] else 'no'}")
     if notify_on:
+        wait_until_send_time(log)
         notify.send_email(rep, log)
         notify.send_telegram(rep, log)
     dashboard(con)

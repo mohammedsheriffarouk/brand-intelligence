@@ -3,96 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ title }}</title>
+<title>{{ title }} · {{ period }}</title>
+<meta property="og:title" content="Brand Intelligence · {{ title }} · {{ period }}">
+<meta property="og:description" content="{{ executive[0] }}">
+<meta property="og:image" content="{{ asset_base }}head_email.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;600;700&family=Noto+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14110F;--muted:#6B645C;--line:#E6E0D8;--paper:#FBF8F4;--card:#fff;--accent:#C2410C;--hi:#B91C1C;--fo:#B45309;--re:#475569}
+/* Mohamed Sherif Style Guide · Documents mode: white page, atmospheric band on top, dark band below, one red focus */
+:root{--red:#FB2203;--red-text:#D01A00;--ink:#111111;--body:#424245;--muted:#6E6E73;--grey:#F5F5F7;--line:#D2D2D7;--burgundy:#3A0C06;
+--sans:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
-header{border-bottom:3px solid var(--ink);padding-bottom:16px;margin-bottom:22px}
-.kicker{font-size:13px;color:var(--accent);font-weight:700}
-h1{font-size:32px;line-height:1.3;margin:6px 0 4px;font-weight:700}
-.meta{color:var(--muted);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:18px 0 6px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.stat b{display:block;font-size:24px}
-.stat span{font-size:12px;color:var(--muted)}
-.exec{background:var(--card);border-right:4px solid var(--accent);padding:14px 16px;border-radius:10px 0 0 10px;margin:18px 0}
-.exec li{margin:4px 0}
-h2{font-size:22px;margin:34px 0 12px;padding-top:10px;border-top:1px solid var(--line)}
-h2 small{font-size:12px;color:var(--muted);font-weight:500;margin-right:6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 14px;page-break-inside:avoid;break-inside:avoid}
-.card .img{width:100%;height:210px;object-fit:cover;display:block;background:#EFE9E1}
-.card .body{padding:14px 16px 16px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.tag{font-size:11.5px;padding:1px 9px;border-radius:99px;background:#F3EEE7;color:var(--muted)}
-.p-High{background:#FEE2E2;color:var(--hi);font-weight:700}.p-Worth{background:#FEF3C7;color:var(--fo);font-weight:700}.p-Research{background:#E2E8F0;color:var(--re)}
-.card h3{font-size:19px;line-height:1.5;margin:4px 0 2px;font-weight:700}
-.card h3 a{color:inherit;text-decoration:none}
-.en{font:13px/1.45 Inter,sans-serif;color:var(--muted);direction:ltr;text-align:left;margin-bottom:8px}
-.src{font-size:12.5px;color:var(--muted);margin-bottom:8px}
-.row{margin:8px 0;font-size:15px}.row b{font-size:12px;color:var(--accent);display:block}
-.data{font-size:13.5px;background:#FFF7ED;border-radius:8px;padding:8px 10px;margin:8px 0}
-.link{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--accent)}
-.url{display:block;font:11.5px Inter,sans-serif;color:var(--muted);direction:ltr;text-align:left;word-break:break-all;margin-top:2px}
-.score{float:left;font:700 20px Inter,sans-serif}
-.compact li{margin:6px 0}
-table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card)}td,th{border:1px solid var(--line);padding:6px 8px;text-align:right}
-.refs{font-size:12px;color:var(--muted)}.refs a{direction:ltr;unicode-bidi:embed;word-break:break-all}
-footer{margin-top:40px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
-@media print{body{background:#fff}.wrap{max-width:none;padding:0 10mm}.card .img{height:170px}}
-@media (max-width:520px){h1{font-size:26px}.card .img{height:180px}}
+html{background:#F5F5F7}
+body{margin:0;font-family:var(--sans);color:var(--ink);font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.paper{max-width:794px;margin:24px auto;background:#fff;border:1px solid var(--line)}
+.pband{height:210px;background:#8C8B8B url({{ asset_base }}head_bg.jpg) center/cover;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;padding:34px 44px}
+.pband img{width:66px}
+.sig{font:600 12px/1.5 "Noto Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:left}
+.pbody{padding:34px 44px 8px;display:flex;flex-direction:column;gap:26px}
+.ptitle{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.ptitle .t{font-size:40px;font-weight:300;line-height:1.3}
+.k{font:600 12px/1.4 "Noto Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red-text)}
+.ids{display:grid;grid-template-columns:auto auto;gap:2px 16px;font-size:13px;margin:0}
+.ids dt{color:var(--muted)}.ids dd{margin:0;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:14px 0;text-align:center}
+.stats b{display:block;font-size:32px;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:var(--muted)}
+.exec{background:var(--grey);padding:18px 22px}
+.exec p{margin:0 0 4px;color:var(--body);font-size:14.5px}
+.exec p:first-child{font-weight:600;color:var(--ink)}
+.psec{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--red-text);margin-top:6px;break-after:avoid}
+.psec::after{content:"";flex:1;height:1px;background:var(--line)}
+.psec small{color:var(--muted);font-weight:400}
+.tri{width:7px;height:9px;background:var(--red-text);clip-path:polygon(100% 0,0 50%,100% 100%)}
+.pit{display:grid;grid-template-columns:34px minmax(0,1fr) 132px;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.pit.noimg{grid-template-columns:34px minmax(0,1fr)}
+.pit .n{font-weight:300;color:var(--red-text);font-size:17px;font-variant-numeric:tabular-nums}
+.pit h5{margin:0;font-size:16.5px;font-weight:600;line-height:1.5}
+.pit h5 a{text-decoration:none}
+.en{font:12.5px/1.45 "Noto Sans",sans-serif;color:var(--muted);direction:ltr;text-align:left;margin:2px 0 6px}
+.meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+.meta .tag{color:var(--ink)}
+.pit p{margin:4px 0;color:var(--body)}
+.pit p b{color:var(--ink);font-weight:600}
+.data{font-size:13px;color:var(--body);border-inline-start:2px solid var(--ink);padding-inline-start:10px;margin:6px 0}
+.src{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--red-text);text-decoration:none}
+.src::after{content:" ‹"}
+.url{display:block;font:11px "Noto Sans",sans-serif;color:var(--muted);direction:ltr;text-align:left;word-break:break-all}
+.thumb{width:132px;aspect-ratio:4/3;object-fit:cover;background:var(--grey);display:block}
+.empty{color:var(--muted);font-size:13px;padding:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font:600 11px "Noto Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.opps li{margin:6px 0;color:var(--body)}.opps b{color:var(--ink);font-weight:600}
+.refs{font-size:11.5px;color:var(--muted);padding-inline-start:18px}.refs a{direction:ltr;unicode-bidi:embed;word-break:break-all;text-decoration:none}
+.note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px}
+.share a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid #000;text-decoration:none;font-weight:600}
+.share a.p{background:#FB2203;border-color:#FB2203;color:#fff}
+.pfoot{margin-top:26px;background:var(--burgundy) url({{ asset_base }}foot_bg.jpg) center/cover;color:#fff;display:flex;justify-content:space-between;gap:10px;padding:18px 44px;font-size:12px;flex-wrap:wrap}
+.pfoot .cp{font:600 12px "Noto Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+@media print{html{background:#fff}.paper{margin:0;border:0;max-width:none}.share{display:none}}
+@media(max-width:734px){.pband{height:150px;padding:22px 20px}.pbody,.pfoot{padding-inline:20px}.ptitle .t{font-size:32px}
+.pit,.pit.noimg{grid-template-columns:26px minmax(0,1fr)}.thumb{grid-column:2;width:100%}.stats b{font-size:26px}}
 </style>
 </head>
-<body><div class="wrap">
-<header>
-  <div class="kicker">{{ kicker }}</div>
-  <h1>{{ title }}</h1>
-  <div class="meta">{{ period }} · اتعمل {{ generated }} (بتوقيت القاهرة)</div>
-  <div class="stats">{% for s in stats %}<div class="stat"><b>{{ s[1] }}</b><span>{{ s[0] }}</span></div>{% endfor %}</div>
-</header>
+<body>
+<article class="paper">
+  <header class="pband" dir="ltr"><img src="{{ asset_base }}logo-red-white.svg" alt="Mohamed Sherif"><div class="sig">Mohamed Sherif<br>Brand Intelligence<br>&copy; {{ year }}</div></header>
+  <div class="pbody">
+    <div class="ptitle">
+      <div><div class="t">{{ title }}</div><div class="k" dir="ltr">{{ kicker }}</div></div>
+      <dl class="ids"><dt>العدد</dt><dd><bdi>{{ issue }}</bdi></dd><dt>التاريخ</dt><dd>{{ period }}</dd><dt>الإرسال</dt><dd>{{ send_time }} بتوقيت القاهرة</dd></dl>
+    </div>
 
-<div class="exec"><b>الملخص التنفيذي</b><ul>{% for e in executive %}<li>{{ e }}</li>{% endfor %}</ul></div>
+    <div class="stats">{% for s in stats %}<div><b>{{ s[1] }}</b><span>{{ s[0] }}</span></div>{% endfor %}</div>
 
-{% macro card(n, img=True) -%}
-<article class="card">
-  {% if img and n.image_url %}<img class="img" src="{{ n.image_url }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}
-  <div class="body">
-    <span class="score">{{ n.overall_score }}</span>
-    <div class="tags"><span class="tag p-{{ n.priority.split(' ')[0] }}">{{ ar.priority.get(n.priority, n.priority) }}</span><span class="tag">{{ ar.type.get(n.news_type[:3], n.news_type) }}</span>{% for g in n.geography[:2] %}<span class="tag">{{ ar.geo.get(g, g) }}</span>{% endfor %}</div>
-    <h3><a href="{{ n.url }}">{{ n.headline_ar or n.headline }}</a></h3>
-    {% if n.headline_ar %}<div class="en">{{ n.headline }}</div>{% endif %}
-    <div class="src">{{ n.source_name }} · نُشر {{ n.pub_display }}{% if n.date_status != 'fresh' %} · <i>{{ ar.date.get(n.date_status, n.date_status) }}</i>{% endif %}</div>
-    {% if n.summary_ar %}<div class="row"><b>الملخص</b>{{ n.summary_ar }}</div>
-    {% elif n.short_summary and not n.short_summary.startswith('No summary') %}<div class="row"><b>الملخص (من الناشر)</b><span class="en" style="display:block">{{ n.short_summary }}</span></div>
-    {% else %}<div class="row"><b>الملخص</b>المصدر مانشرش ملخص. افتح الخبر الأصلي للتفاصيل.</div>{% endif %}
-    <div class="row"><b>ليه مهم</b>{{ n.why_ar }}</div>
-    {% if n.financial_data %}<div class="data"><b>أرقام مذكورة</b> (ادعاءات الناشر، مش متأكَّد منها){% for f in n.financial_data[:4] %}<br>• <span dir="ltr">{{ f.value }}</span>: {{ f.metric }}{% endfor %}</div>{% endif %}
-    <div class="row"><b>زاوية محتوى</b>{{ n.angle_ar }}</div>
-    <a class="link" href="{{ n.url }}">اقرأ الخبر الأصلي ↗</a>
-    <span class="url">{{ n.url[:110] }}</span>
+    <div class="exec">{% for e in executive %}<p>{{ e }}</p>{% endfor %}</div>
+
+    {% if share_url %}<div class="share"><span>شارك التقرير:</span><a class="p" href="https://wa.me/?text={{ share_text|urlencode }}">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url|urlencode }}">LinkedIn</a><a href="{{ share_url }}">لينك التقرير</a></div>{% endif %}
+
+    {% set ns = namespace(i=0) %}
+    {% for sec in sections %}
+    <section>
+      <div class="psec"><span class="tri"></span>{{ ar.section.get(sec.title, sec.title) }} <small>· {{ sec.stories|length }}</small></div>
+      {% if sec.note %}<p class="meta" style="margin:6px 0 0">{{ sec.note }}</p>{% endif %}
+      {% if not sec.stories %}<p class="empty">مافيش أخبار مهمة في الفترة دي.</p>{% endif %}
+      {% for n in sec.stories %}{% set ns.i = ns.i + 1 %}
+      <div class="pit{% if not (sec.images and n.image_url) %} noimg{% endif %}">
+        <div class="n">{{ '%02d' % ns.i }}</div>
+        <div>
+          <h5><a href="{{ n.url }}">{{ n.headline_ar or n.headline }}</a></h5>
+          {% if n.headline_ar %}<div class="en">{{ n.headline }}</div>{% endif %}
+          <div class="meta"><span class="tag">{{ ar.type.get(n.news_type[:3], n.news_type) }}</span> · {{ n.source_name }} · {{ n.pub_display }}{% for g in n.geography[:2] %} · {{ ar.geo.get(g, g) }}{% endfor %} · <bdi>{{ n.overall_score }}/100</bdi></div>
+          {% if n.summary_ar %}<p>{{ n.summary_ar }}</p>
+          {% elif n.short_summary and not n.short_summary.startswith('No summary') %}<p class="en" style="font-size:13px">{{ n.short_summary }}</p>{% endif %}
+          <p><b>ليه مهم:</b> {{ n.why_ar }}</p>
+          {% if n.financial_data %}<div class="data">أرقام مذكورة (ادعاءات الناشر):{% for f in n.financial_data[:3] %} <bdi>{{ f.value }}</bdi> {{ f.metric }}{% if not loop.last %} ·{% endif %}{% endfor %}</div>{% endif %}
+          <p><b>زاوية محتوى:</b> {{ n.angle_ar }}</p>
+          <a class="src" href="{{ n.url }}">اقرأ الخبر الأصلي</a>
+          <span class="url">{{ n.url[:100] }}</span>
+        </div>
+        {% if sec.images and n.image_url %}<img class="thumb" src="{{ n.image_url }}" alt="" onerror="this.style.visibility='hidden'">{% endif %}
+      </div>
+      {% endfor %}
+    </section>
+    {% endfor %}
+
+    {% for t in tables %}
+    <section><div class="psec"><span class="tri"></span>{{ t.title }}</div>
+    <table><tr>{% for h in t.head %}<th>{{ h }}</th>{% endfor %}</tr>{% for r in t.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</table></section>
+    {% endfor %}
+
+    {% if opportunities %}<section><div class="psec"><span class="tri"></span>فرص محتوى</div>
+    <ul class="opps">{% for o in opportunities %}<li><b>{{ o.angle }}</b> · <a href="{{ o.url }}">{{ o.headline }}</a></li>{% endfor %}</ul></section>{% endif %}
+
+    <section><div class="psec"><span class="tri"></span>المصادر</div>
+    <ol class="refs">{% for n in refs %}<li>{{ n.source_name }}: <a href="{{ n.url }}">{{ n.url[:95] }}</a></li>{% endfor %}</ol></section>
+
+    <p class="note">الملخصات مختصرة أو مترجمة ومعاها لينك المصدر الأصلي، فارجع للمصدر قبل النشر. الأرقام ادعاءات الناشر إلا لو مكتوب غير كده. "ليه مهم" و"زاوية المحتوى" تفسير آلي. الترجمة: {{ translation_note }}.</p>
   </div>
+  <footer class="pfoot" dir="ltr"><span>mohamed-sherif.com</span><span class="cp">&copy; {{ year }} Mohamed Sherif · Brand Intelligence</span></footer>
 </article>
-{%- endmacro %}
-
-{% for sec in sections %}
-<h2>{{ ar.section.get(sec.title, sec.title) }} <small>{{ sec.stories|length }}</small></h2>
-{% if sec.note %}<p class="meta">{{ sec.note }}</p>{% endif %}
-{% if not sec.stories %}<p class="meta">مافيش أخبار مهمة في الفترة دي.</p>{% endif %}
-{% for n in sec.stories %}{{ card(n, sec.images) }}{% endfor %}
-{% endfor %}
-
-{% for t in tables %}
-<h2>{{ t.title }}</h2>
-<table><tr>{% for h in t.head %}<th>{{ h }}</th>{% endfor %}</tr>{% for r in t.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</table>
-{% endfor %}
-
-{% if opportunities %}<h2>فرص محتوى</h2><ul class="compact">{% for o in opportunities %}<li><b>{{ o.angle }}</b>: <a href="{{ o.url }}">{{ o.headline }}</a></li>{% endfor %}</ul>{% endif %}
-
-<h2>المصادر</h2>
-<ol class="refs">{% for n in refs %}<li>{{ n.source_name }}: <a href="{{ n.url }}">{{ n.url[:100] }}</a></li>{% endfor %}</ol>
-
-<footer>الملخصات مختصرة أو مترجمة ومعاها لينك للمصدر الأصلي، فارجع للمصدر قبل ما تنشر. الأرقام ادعاءات من الناشر إلا لو مكتوب غير كده. "ليه مهم" و"زاوية المحتوى" تفسير آلي. الترجمة: {{ translation_note }}. الدرجة من 100: الصلة 20 · الأثر 20 · الابتكار 15 · مصداقية المصدر 15 · الأدلة 15 · قيمة المحتوى 10 · الإقليمية 5.</footer>
-</div></body></html>
+</body>
+</html>

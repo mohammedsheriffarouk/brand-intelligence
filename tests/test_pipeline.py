@@ -82,6 +82,7 @@ def env(tmp_path, monkeypatch):
     import engine.config, engine.net
     importlib.reload(engine.config)
     monkeypatch.setattr(engine.net, "get", fake_get)
+    monkeypatch.setenv("BI_NO_WAIT", "1")
     for k in ["SMTP_USER", "SMTP_PASSWORD", "EMAIL_TO", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "SHEETS_WEBAPP_URL", "SHEETS_SECRET"]:
         monkeypatch.delenv(k, raising=False)
     yield work
@@ -144,7 +145,7 @@ def test_end_to_end(env, monkeypatch):
     for f in ["news.csv", "news.json", "sources.csv", "sources.json"]:
         assert (env / "Database" / f).exists()
     daily = list((env / "Reports" / "Daily").glob("Brand_Intelligence_Daily_*.html"))
-    assert daily and "Acme Bank" in daily[0].read_text() and "ليه مهم" in daily[0].read_text()
+    assert daily and "Acme Bank" in daily[0].read_text() and "ليه مهم" in daily[0].read_text() and "BRAND INTELLIGENCE" in daily[0].read_text().upper()
     assert daily[0].with_suffix(".md").exists()
     assert (env / "Reports" / "index.html").exists()
     # --- notifications sent once

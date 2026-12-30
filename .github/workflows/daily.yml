@@ -1,12 +1,12 @@
 name: Daily collection & brief
 on:
-  # GitHub cron is best-effort and sometimes drops runs, so there are 4 attempts.
-  # The pipeline skips itself once today's brief has been delivered, so only one actually runs.
+  # Build early; the pipeline then waits and delivers at exactly 08:00 Cairo (send_time in settings.yaml).
+  # GitHub cron is best-effort, so backups exist; once delivered, later runs skip themselves.
   schedule:
-    - {cron: "17 4 * * *"}    # 06:17 Cairo
-    - {cron: "43 5 * * *"}    # 07:43 Cairo (backup)
-    - {cron: "11 7 * * *"}    # 09:11 Cairo (backup)
-    - {cron: "37 9 * * *"}    # 11:37 Cairo (backup)
+    - {cron: "7 4 * * *"}     # build 06:07 Cairo -> delivered 08:00
+    - {cron: "13 5 * * *"}    # backup build 07:13 Cairo -> delivered 08:00
+    - {cron: "41 6 * * *"}    # backup (late) 08:41 Cairo
+    - {cron: "37 9 * * *"}    # last backup 11:37 Cairo
   workflow_dispatch: {}
 permissions: {contents: write, pages: write, id-token: write}
 jobs:

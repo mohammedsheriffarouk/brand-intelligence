@@ -2,12 +2,14 @@
 Secrets from env only: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, EMAIL_TO, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
 Never sends the same report twice (Logs/notifications_sent.json)."""
 import html, json, os, smtplib
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from email.message import EmailMessage
 from pathlib import Path
 
 from . import net
 from .analyze import MENA
-from .arabic import PRIORITY_AR as PR, TYPE_AR as TY
+from .arabic import GEO_AR as GEO, PRIORITY_AR as PR, TYPE_AR as TY
 from .config import settings
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,48 +37,109 @@ def _h(n):
     return n.get("headline_ar") or n["headline"]
 
 
-def _item(n):
-    data = "".join(f'<br>• <span dir="ltr">{E(str(f.get("value")))}</span>: {E(str(f.get("metric")))}' for f in n["financial_data"][:3])
-    img = f'<img src="{E(n["image_url"])}" width="100%" style="max-width:560px;border-radius:8px;display:block;margin:0 0 8px">' if n.get("image_url") else ""
+FONT = "'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif"
+LATIN = "'Noto Sans','Segoe UI',Arial,sans-serif"
+
+
+def asset_url(name):
+    base = settings()["notifications"].get("report_base_url") or os.getenv("PAGES_URL", "")
+    return f"{base.rstrip('/')}/assets/{name}" if base else ""
+
+
+def _item(n, i):
+    """One story row: Mohamed Sherif Documents style (red number, 1px line, no radius, no shadow)."""
     if n.get("summary_ar"):
         summ = E(n["summary_ar"])
     elif n.get("short_summary") and not n["short_summary"].startswith("No summary"):
-        summ = f'<span dir="ltr" style="display:block;text-align:left;color:#57534E">{E(n["short_summary"])}</span>'
+        summ = f'<span dir="ltr" style="display:block;text-align:left;font-family:{LATIN};font-size:13px;color:#424245">{E(n["short_summary"])}</span>'
     else:
-        summ = "المصدر مانشرش ملخص. افتح الخبر الأصلي للتفاصيل."
-    en = f'<div dir="ltr" style="font-size:12.5px;color:#78716C;text-align:left;margin-bottom:4px">{E(n["headline"])}</div>' if n.get("headline_ar") else ""
-    return (f'<div style="border:1px solid #E6E0D8;border-radius:10px;padding:12px 14px;margin:10px 0">{img}'
-            f'<div style="font-size:12px;color:#6B645C">{E(PR.get(n["priority"], n["priority"]))} · {E(TY.get(n["news_type"][:3], n["news_type"]))} · '
-            f'{E(n["source_name"])} · {E(n["pub_display"])} · <b dir="ltr">{n["overall_score"]}/100</b></div>'
-            f'<div style="font-size:17px;font-weight:bold;margin:4px 0;line-height:1.5"><a href="{E(n["url"])}" style="color:#14110F">{E(_h(n))}</a></div>{en}'
-            f'<div style="font-size:14.5px;line-height:1.7">{summ}</div>'
-            f'<div style="font-size:13.5px;color:#44403C;margin-top:6px;line-height:1.7"><b style="color:#C2410C">ليه مهم:</b> {E(n.get("why_ar") or "")}</div>'
-            f'{"<div style=font-size:13px;background:#FFF7ED;padding:6px;border-radius:6px;margin-top:6px><b>أرقام مذكورة (ادعاءات الناشر)</b>" + data + "</div>" if data else ""}'
-            f'<a href="{E(n["url"])}" style="font-size:13.5px;color:#C2410C;font-weight:bold">اقرأ الخبر الأصلي ↗</a></div>')
+        summ = ""
+    en = (f'<div dir="ltr" style="font-family:{LATIN};font-size:12.5px;line-height:1.45;color:#6E6E73;text-align:left;margin:2px 0 6px">'
+          f'{E(n["headline"])}</div>') if n.get("headline_ar") else ""
+    img = (f'<td width="112" valign="top" style="padding:16px 14px 16px 0"><img src="{E(n["image_url"])}" width="112" '
+           f'style="display:block;width:112px;height:84px;object-fit:cover;background:#F5F5F7" alt=""></td>') if n.get("image_url") else ""
+    geo = " · ".join(E(GEO.get(g, g)) for g in n["geography"][:2])
+    return (f'<tr><td style="border-bottom:1px solid #D2D2D7"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+            f'<td width="34" valign="top" style="padding:16px 0;font-family:{LATIN};font-size:17px;font-weight:300;color:#D01A00">{i:02d}</td>'
+            f'<td valign="top" style="padding:16px 0;font-family:{FONT};font-size:14px;line-height:1.75;color:#424245">'
+            f'<a href="{E(n["url"])}" style="font-size:16px;font-weight:600;line-height:1.5;color:#111111;text-decoration:none">{E(_h(n))}</a>{en}'
+            f'<div style="font-size:12px;color:#6E6E73;margin-bottom:4px"><span style="color:#111111">{E(TY.get(n["news_type"][:3], n["news_type"]))}</span>'
+            f' · {E(n["source_name"])} · {E(n["pub_display"])}{(" · " + geo) if geo else ""}</div>'
+            f'{("<div>" + summ + "</div>") if summ else ""}'
+            f'<div style="margin-top:4px"><b style="color:#111111;font-weight:600">ليه مهم:</b> {E(n.get("why_ar") or "")}</div>'
+            f'<a href="{E(n["url"])}" style="display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#D01A00;text-decoration:none">اقرأ الخبر الأصلي ‹</a>'
+            f'</td>{img}</tr></table></td></tr>')
+
+
+def _sec(title, items, start):
+    head = (f'<tr><td style="padding:26px 0 2px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+            f'<td style="white-space:nowrap;font-family:{FONT};font-size:13px;font-weight:600;color:#D01A00;padding-left:10px">◂&nbsp; {title}</td>'
+            f'<td width="100%" style="border-bottom:1px solid #D2D2D7;font-size:0;line-height:0">&nbsp;</td></tr></table></td></tr>')
+    if not items:
+        return head + f'<tr><td style="padding:10px 0;font-family:{FONT};font-size:13px;color:#6E6E73">مافيش أخبار مهمة النهارده.</td></tr>', start
+    rows = "".join(_item(n, start + k) for k, n in enumerate(items))
+    return head + rows, start + len(items)
 
 
 def email_html(rep):
+    from urllib.parse import quote
     rows, url = rep["rows"], report_url(rep)
-    sec = lambda title, items: (f'<h2 style="font-size:19px;border-top:1px solid #E6E0D8;padding-top:12px">{title}</h2>'
-                                + ("".join(_item(n) for n in items) if items else '<p style="color:#6B645C;font-size:13px">مافيش أخبار مهمة النهارده.</p>'))
-    by = lambda c: [r for r in rows[5:] if r["main_category"] == c][:4]
-    execs = [f"<b>{len(rows)}</b> خبر مهم · <b>{len(rep['high'])}</b> أولوية عالية · <b>{len(rep['mena'])}</b> إقليمي · <b>{len(rep['tools'])}</b> أدوات و AI"]
+    kind_ar = {"daily": "النشرة اليومية", "weekly": "التقرير الأسبوعي", "monthly": "التقرير الشهري"}[rep["kind"]]
+    kind_en = {"daily": "Daily Brief", "weekly": "Weekly Report", "monthly": "Monthly Report"}[rep["kind"]]
+    by = lambda c: [r for r in rows[5:] if r["main_category"] == c][:3]
+    stats = [(len(rows), "خبر"), (len(rep["high"]), "أولوية عالية"), (len(rep["mena"]), "إقليمي"), (len(rep["tools"]), "أدوات و AI")]
+    stat_cells = "".join(f'<td width="25%" align="center" style="padding:14px 0;font-family:{FONT}"><div style="font-family:{LATIN};font-size:30px;font-weight:300;line-height:1.1;color:#111111">{v}</div>'
+                         f'<div style="font-size:12px;color:#6E6E73">{k}</div></td>' for v, k in stats)
+    lead = rows[0] if rows else None
+    exec_lines = [f'<b style="color:#111111">{len(rows)} خبر مهم</b> من أصل {rep["collected"]} خبر اتجمعوا.']
+    if lead:
+        exec_lines.append(f"الخبر الأبرز: {E(_h(lead))}.")
+    if rep["mena"]:
+        exec_lines.append(f"أهم خبر إقليمي: {E(_h(rep['mena'][0]))}.")
+    if rep["tools"]:
+        exec_lines.append(f"أهم تحديث أدوات و AI: {E(_h(rep['tools'][0]))}.")
+    share = ""
     if url:
-        execs.append(f'<a href="{url}">افتح التقرير الكامل أونلاين</a> (والـ PDF مرفق)')
-    parts = [f'<div dir="rtl" style="max-width:640px;margin:auto;font-family:Tahoma,Arial,sans-serif;color:#14110F;text-align:right">',
-             f'<div style="font-size:13px;color:#C2410C;font-weight:bold">Brand Intelligence</div>',
-             f'<h1 style="margin:4px 0;font-size:24px">النشرة اليومية · {E(rep["label"])}</h1>',
-             f'<h2 style="font-size:19px;border-top:1px solid #E6E0D8;padding-top:12px">١. الملخص التنفيذي</h2><p style="font-size:14px">' + "<br>".join(execs) + "</p>",
-             sec("٢. أهم الأخبار", rows[:5]), sec("٣. البراندنج وإعادة الهوية", by("Branding & Rebranding")),
-             sec("٤. الأثر التجاري وقيمة العلامة", by("Business Impact & Brand Value")),
-             sec("٥. الأدوات والذكاء الاصطناعي", by("Tools & AI Updates")), sec("٦. أخبار الوكالات والاستوديوهات", by("Agency & Studio News")),
-             sec("٧. الأبحاث ورؤى الصناعة", by("Research & Industry Insights")),
-             sec("٨. الشرق الأوسط والخليج ومصر", [r for r in rep["mena"] if r not in rows[:5]][:4])]
-    opps = "".join(f'<li>{E(r.get("angle_ar") or "")}: <a href="{E(r["url"])}">{E(_h(r))}</a></li>' for r in rows[:6])
-    parts.append(f'<h2 style="font-size:19px">٩. فرص محتوى</h2><ul style="font-size:13.5px;line-height:1.8">{opps}</ul>')
-    refs = "".join(f'<li>{E(r["source_name"])}: <a href="{E(r["url"])}" dir="ltr">{E(r["url"][:90])}</a></li>' for r in rows[:40])
-    parts.append(f'<h2 style="font-size:19px">١٠. المصادر</h2><ol style="font-size:11px;color:#6B645C">{refs}</ol></div>')
-    return "".join(parts)
+        wa = "https://wa.me/?text=" + quote(f"Brand Intelligence · {kind_ar} · {rep['label']}\n{url}")
+        li = "https://www.linkedin.com/sharing/share-offsite/?url=" + quote(url)
+        share = (f'<tr><td style="padding:18px 0 4px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>'
+                 f'<td style="background:#FB2203"><a href="{url}" style="display:inline-block;padding:14px 26px;font-family:{FONT};font-size:17px;font-weight:700;color:#ffffff;text-decoration:none">افتح التقرير الكامل</a></td>'
+                 f'<td width="10"></td><td style="border:1px solid #000000"><a href="{wa}" style="display:inline-block;padding:13px 18px;font-family:{LATIN};font-size:14px;font-weight:600;color:#000000;text-decoration:none">WhatsApp</a></td>'
+                 f'<td width="10"></td><td style="border:1px solid #000000"><a href="{li}" style="display:inline-block;padding:13px 18px;font-family:{LATIN};font-size:14px;font-weight:600;color:#000000;text-decoration:none">LinkedIn</a></td>'
+                 f'</tr></table><div style="font-family:{FONT};font-size:12px;color:#6E6E73;margin-top:8px">التقرير الكامل مرفق PDF، وتقدر تشاركه باللينك أو بزرار WhatsApp و LinkedIn.</div></td></tr>')
+    body, i = "", 1
+    for title, items in (("أهم الأخبار", rows[:5]), ("البراندنج وإعادة الهوية", by("Branding & Rebranding")),
+                         ("الأثر التجاري وقيمة العلامة", by("Business Impact & Brand Value")),
+                         ("الأدوات والذكاء الاصطناعي", by("Tools & AI Updates")),
+                         ("الشرق الأوسط والخليج ومصر", [r for r in rep["mena"] if r not in rows[:5]][:3])):
+        if items or title == "أهم الأخبار":
+            part, i = _sec(title, items, i)
+            body += part
+    head_img = asset_url("head_email.jpg")
+    foot_img = asset_url("foot_bg.jpg")
+    issue = "BI-" + datetime.now(ZoneInfo(settings()["timezone"])).strftime("%y%m%d")
+    return f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only"><title>{kind_ar}</title></head>
+<body style="margin:0;padding:0;background:#F5F5F7">
+<div style="display:none;max-height:0;overflow:hidden">{E(_h(lead)) if lead else kind_ar}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F5F7"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;background:#ffffff;border:1px solid #D2D2D7" dir="rtl">
+<tr><td style="background:#8C8B8B;font-size:0;line-height:0"><img src="{head_img}" width="640" alt="Mohamed Sherif · Brand Intelligence" style="display:block;width:100%;max-width:640px;height:auto"></td></tr>
+<tr><td style="padding:30px 32px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr><td style="font-family:{FONT};font-size:34px;font-weight:300;line-height:1.3;color:#111111">{kind_ar}</td></tr>
+<tr><td dir="ltr" style="text-align:right;font-family:{LATIN};font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#D01A00">Brand Intelligence · {kind_en}</td></tr>
+<tr><td style="padding-top:8px;font-family:{FONT};font-size:13px;color:#6E6E73">{E(rep["label"])} · العدد <bdi>{issue}</bdi></td></tr>
+<tr><td style="padding-top:18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #D2D2D7;border-bottom:1px solid #D2D2D7"><tr>{stat_cells}</tr></table></td></tr>
+<tr><td style="padding-top:18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:#F5F5F7;padding:16px 20px;font-family:{FONT};font-size:14.5px;line-height:1.75;color:#424245">{"<br>".join(exec_lines)}</td></tr></table></td></tr>
+{share}
+{body}
+</table></td></tr>
+<tr><td style="background:#3A0C06 url({foot_img}) center/cover;padding:18px 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="ltr"><tr>
+<td style="font-family:{LATIN};font-size:12px;color:#ffffff"><a href="https://mohamed-sherif.com" style="color:#ffffff;text-decoration:none">mohamed-sherif.com</a></td>
+<td align="right" style="font-family:{LATIN};font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ffffff">&copy; {datetime.now().year} Mohamed Sherif</td></tr></table></td></tr>
+</table>
+<div style="font-family:{FONT};font-size:11px;color:#6E6E73;padding-top:12px;max-width:640px">بيوصلك كل يوم الساعة {settings().get("send_time", "08:00")} الصبح بتوقيت القاهرة. الملخصات مختصرة أو مترجمة، فارجع للمصدر الأصلي قبل النشر.</div>
+</td></tr></table></body></html>'''
 
 
 def send_email(rep, log=print):
