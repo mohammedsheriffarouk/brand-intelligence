@@ -184,6 +184,20 @@ def rescore(log=None, resend=False):
     dashboard(con)
 
 
+def resend_today(log=None):
+    """Rebuild today's daily brief from what is already collected and send it again now (no collection, no rescoring)."""
+    log = log or Logger("resend")
+    con = db.connect()
+    rep = report.build(con, "daily")
+    sent = json.loads(notify.SENT.read_text()) if notify.SENT.exists() else {}
+    notify.SENT.write_text(json.dumps({k: v for k, v in sent.items() if rep["fname"] not in k}, indent=1))
+    log(f"[resend] {rep['html'].name} ({len(rep['rows'])} stories) pdf={'yes' if rep['pdf'] else 'no'}")
+    notify.send_email(rep, log)
+    notify.send_telegram(rep, log)
+    dashboard(con)
+    return "ok"
+
+
 def run_periodic(kind, notify_on=True):
     log = Logger(kind)
     con = db.connect()
