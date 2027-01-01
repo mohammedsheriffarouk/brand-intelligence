@@ -99,5 +99,7 @@
  "email:Brand_Intelligence_Daily_2026-12-31": true,
  "telegram:Brand_Intelligence_Daily_2026-12-31": true,
  "email:Brand_Intelligence_Daily_2027-01-01": true,
- "telegram:Brand_Intelligence_Daily_2027-01-01": true
+ "telegram:Brand_Intelligence_Daily_2027-01-01": true,
+ "email:Brand_Intelligence_Monthly_2026-12": true,
+ "telegram:Brand_Intelligence_Monthly_2026-12": true
 }
