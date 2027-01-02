@@ -68,3 +68,4 @@
 11:23:47 [sheets] News: 119 rows -> ok
 11:23:48 [sheets] Runs: 1 rows -> ok
 11:23:51 [done] ok {"sources_checked": 45, "sources_failed": 0, "items_seen": 897, "items_new": 298, "duplicates_prevented": 480} ['email:sent', 'telegram:sent', 'alerts:0']
+12:11:21 [skip] today's brief was already delivered by an earlier scheduled run
